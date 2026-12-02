@@ -159,7 +159,7 @@ Voltage calculations require the energy of metallic Li as a reference. Both use 
 | Functional | E_li_metal (eV/atom) | Directory |
 |-----------|---------------------|-----------|
 | PBE | -1.9031 | `dft_inputs/JVASP-913-Li/Li_sv_PBE/` |
-| optB88-vdW (GGA=BO, PARAM1/2) | -0.9778 | `dft_inputs/JVASP-913-Li/Li_sv/static/` (local); confirmation rerun in `Li_sv_optB88vdW/` |
+| optB88-vdW (GGA=BO, PARAM1/2) | -0.9778 | `dft_inputs/JVASP-913-Li/Li_sv/static/` (single point on the cell of `Li_sv/relax/`; see `Li_sv/README.md`); confirmation rerun in `Li_sv_optB88vdW/` |
 | optPBE-vdW (GGA=OR) | -0.9646 | `dft_inputs/JVASP-913-Li/Li_sv_optPBEvdW/` |
 
 **Note (corrected 2026-09-28):** an earlier version of this note called `GGA=BO` "optB86b" and

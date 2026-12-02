@@ -92,7 +92,7 @@ python dft_prep.py voltage JVASP-XXXXX --e-li-metal -0.95   # Override Li metal 
 ```
 V = (E_delithiated - E_lithiated + n_li * E_li_metal) / n_li
 ```
-where `E_li_metal` is computed in-house with the same Li_sv PAW, ENCUT, and k-point density as the cathode runs (see `dft_inputs/JVASP-913-Li/Li_sv_PBE/`, `Li_sv_optB88vdW/` and `Li_sv_optPBEvdW/`):
+where `E_li_metal` is computed in-house with the same Li_sv PAW, ENCUT, and k-point density as the cathode runs (see `dft_inputs/JVASP-913-Li/Li_sv_PBE/`, `Li_sv/static/`, `Li_sv_optB88vdW/` and `Li_sv_optPBEvdW/`):
 - **PBE:** `-1.9031 eV/atom`
 - **optB88-vdW** (`GGA = BO`, `PARAM1 = 0.1833333333`, `PARAM2 = 0.22`): `-0.9778 eV/atom`
 - **optPBE-vdW** (`GGA = OR`): `-0.9646 eV/atom`. Before 2026-09-28 the generator wrote this tag set and labelled it optB88-vdW; the original LCO chain (`JVASP-2017-LCO/`) and four prospective runs used it and have been rerun with true optB88-vdW (`*-B88/` directories).
@@ -216,7 +216,7 @@ tests/
 | Parameter | Value | Source |
 |-----------|-------|--------|
 | E_li_metal (PBE) | -1.9031 eV/atom | In-house: `dft_inputs/JVASP-913-Li/Li_sv_PBE/`, Li_sv PAW, ENCUT=520, k=17×17×17 |
-| E_li_metal (optB88-vdW) | -0.9778 eV/atom | In-house: `dft_inputs/JVASP-913-Li/Li_sv_optB88vdW/`, Li_sv PAW, GGA=BO + PARAM1/PARAM2, ENCUT=520, k=17×17×17 |
+| E_li_metal (optB88-vdW) | -0.9778 eV/atom | In-house: `dft_inputs/JVASP-913-Li/Li_sv/static/`, Li_sv PAW, GGA=BO + PARAM1/PARAM2, ENCUT=520, k=17×17×17 (independent check in `Li_sv_optB88vdW/`: -0.97791 eV/atom) |
 | E_li_metal (optPBE-vdW) | -0.9646 eV/atom | In-house: `dft_inputs/JVASP-913-Li/Li_sv_optPBEvdW/`, GGA=OR (original LCO chain only) |
 | DFT+U values | Element-specific (see table above) | [Materials Project Hubbard U values](https://docs.materialsproject.org/methodology/materials-methodology/calculation-details/gga+u-calculations/hubbard-u-values) |
 | Crystal structures | JARVIS-DFT database (~76k materials) | [JARVIS-DFT](https://jarvis.nist.gov/), accessed via `jarvis.db.figshare.data("dft_3d")` |
